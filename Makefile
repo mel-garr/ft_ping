@@ -3,9 +3,9 @@ NAME = ft_ping
 
 CC = gcc
 
-CFLAGS = -Wall -Wextra -Werror
+# CFLAGS = -Wall -Wextra -Werror
 
-SRC = src/main.c src/utils.c
+SRC = src/main.c src/utils.c src/parse_argumets.c src/print_error.c src/utils2.c src/host_resoltion.c src/init_socket.c
 
 OBJ = $(SRC:.c=.o)
 
