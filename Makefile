@@ -5,7 +5,7 @@ CC = gcc
 
 # CFLAGS = -Wall -Wextra -Werror
 
-SRC = src/main.c src/utils.c src/parse_argumets.c src/print_error.c src/utils2.c src/host_resoltion.c src/init_socket.c
+SRC = src/main.c src/utils.c src/parse_argumets.c src/print_error.c src/utils2.c src/host_resoltion.c src/init_socket.c src/icmp.c
 
 OBJ = $(SRC:.c=.o)
 

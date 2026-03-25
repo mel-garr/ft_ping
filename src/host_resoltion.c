@@ -1,12 +1,12 @@
 #include "../include/ft_ping.h"
 
 
-// const char *ip_to_str(struct sockaddr_in *addr)
-// {
-//     static char buf[INET_ADDRSTRLEN];
-//     inet_ntop(AF_INET, &(addr->sin_addr), buf, INET_ADDRSTRLEN);
-//     return buf;
-// }
+const char *ip_to_str(struct sockaddr_in *addr)
+{
+    static char buf[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &(addr->sin_addr), buf, INET_ADDRSTRLEN);
+    return buf;
+}
 
 void host_resolution(t_ping *pingo)
 {

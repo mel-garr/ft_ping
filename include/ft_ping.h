@@ -37,8 +37,12 @@ typedef struct s_flags{
 
 typedef struct s_ping{
     t_flags flags;
-    struct sockaddr_in addr;
     int sockfd;
+    struct sockaddr_in addr;
+    struct icmphdr packet;
+    int sent;
+    int received;
+    char playload[56];
 }t_ping;
 
 void parse_args(int , char **, t_ping *);
@@ -49,6 +53,10 @@ void is_all_num(char *, t_ping *);
 char *normalize_ip(char *);
 void host_resolution(t_ping *);
 void init_socket(t_ping *);
+void init_icmp_header(t_ping *);
+void send_ping(t_ping *);
+void recv_ping(t_ping *);
+const char *ip_to_str(struct sockaddr_in *);
 
 // void handle_option(char *, int);
 
