@@ -35,6 +35,13 @@ typedef struct s_flags{
     
 }t_flags;
 
+typedef struct s_recv_info{
+    char sender_ip[INET_ADDRSTRLEN];
+    int ttl;
+    int seq;
+    int last_bytes;
+}t_recv_info;
+
 typedef struct s_ping{
     t_flags flags;
     int sockfd;
@@ -44,6 +51,9 @@ typedef struct s_ping{
     int received;
     int seq;
     char playload[56];
+    char buffer[1024];
+    size_t buffer_len;
+    t_recv_info t_recv_info;
 }t_ping;
 
 void parse_args(int , char **, t_ping *);
@@ -58,8 +68,15 @@ void init_icmp_header(t_ping *);
 void send_ping(t_ping *);
 void recv_ping(t_ping *);
 const char *ip_to_str(struct sockaddr_in *);
+uint16_t checksum(void *, uint16_t);
 
-// void handle_option(char *, int);
+//printer
+void print_first_msg(t_ping *);
+void print_flags(t_ping *);
+void print_output_loop(t_ping* , double);
 
+
+//debug
+void print_send(t_ping *);
 
 #endif
