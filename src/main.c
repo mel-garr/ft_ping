@@ -21,10 +21,14 @@ int main(int ac, char **av){
         gettimeofday(&start, NULL);
         send_ping(pingo);
         recv_ping(pingo);
+        usleep(1000000);
         gettimeofday(&end, NULL);
         double rtt = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_usec - start.tv_usec) / 1000.0;
-        printf("Round-trip time: %.2f ms\n", rtt);
-    }
+        printf("%ld bytes from %s: icmp_seq=%d time=%.2f ms\n",
+            sizeof(pingo->packet),
+            ip_to_str(&pingo->addr),
+            pingo->seq,
+            rtt);    }
     free(pingo);
     return 0;
 }

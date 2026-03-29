@@ -31,6 +31,7 @@ void init_t_ping(t_ping *p)
 
     p->flags.host = NULL;
     p->sockfd = -1;
+    p->seq = 0;
 
     p->flags.last_argument= '\0';
 }

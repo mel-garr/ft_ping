@@ -36,7 +36,7 @@ char *normalize_ip(char *c)
         fprintf(stderr,"Malloc failed\n");
         exit(EXIT_FAILURE);
     }
-    snprintf(result, sizeof(result), "%d.%d.%d.%d", atoi(parts[0]), atoi(parts[1]), atoi( parts[2]), atoi(parts[3]));
+    snprintf(result, 16, "%d.%d.%d.%d", atoi(parts[0]), atoi(parts[1]), atoi( parts[2]), atoi(parts[3]));
     free(tmp);
     return(result);
 }

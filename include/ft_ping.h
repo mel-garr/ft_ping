@@ -42,6 +42,7 @@ typedef struct s_ping{
     struct icmphdr packet;
     int sent;
     int received;
+    int seq;
     char playload[56];
 }t_ping;
 

@@ -14,7 +14,7 @@ void host_resolution(t_ping *pingo)
     struct addrinfo hints;
     memset(&hints, 0, sizeof(hints));
 
-    hints.ai_flags = AF_INET;
+    hints.ai_family = AF_INET;
     hints.ai_socktype = SOCK_RAW;
     hints.ai_protocol = IPPROTO_ICMP;
     int addri = getaddrinfo(pingo->flags.host, NULL, &hints, &res);

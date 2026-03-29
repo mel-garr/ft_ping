@@ -50,14 +50,16 @@ void recv_ping(t_ping *pingo)
 }
 
 void send_ping(t_ping *pingo){
+    pingo->packet.un.echo.sequence = pingo->seq;
     ssize_t bytes = sendto(pingo->sockfd, &pingo->packet, sizeof(pingo->packet), 0, (struct sockaddr *)&pingo->addr, sizeof(pingo->addr));
     if(bytes <= 0)
         print_error(1, pingo, "sendto failed");
-    pingo->packet.un.echo.sequence++;
+    pingo->seq++;
+    pingo->sent++;
     // printf("Packet sent! bytes = %ld\n", bytes);
 }
 
-uint16_t checksum(void *b, int len)
+uint16_t checksum(void *b, uint16_t len)
 {
     uint16_t *buf = b;
     uint32_t sum = 0;
@@ -76,8 +78,12 @@ void init_icmp_header(t_ping *pingo)
     pingo->packet.code = 0; // for echo request
     pingo->packet.un.echo.id = getpid() & 0xFFFF; // unique identifier
     pingo->packet.un.echo.sequence = 0; // sequence number, can be incremented for each packet
-    pingo->packet.checksum = checksum(&pingo->packet, sizeof(pingo->packet)); // calculate checksum
     pingo->sent = 0;
     pingo->received = 0;
     memset(pingo->playload, 'A', sizeof(pingo->playload)); //
+    uint16_t total_len = sizeof(pingo->packet) + sizeof(pingo->playload);
+    char buffer[total_len];
+    memcpy(buffer, &pingo->packet, sizeof(pingo->packet));
+    memcpy(buffer + sizeof(pingo->packet), &pingo->playload, sizeof(pingo->playload));
+    pingo->packet.checksum = checksum(buffer, total_len); // calculate checksum
 }
