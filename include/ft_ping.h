@@ -15,6 +15,9 @@
 #include <sys/time.h>
 #include <netinet/ip_icmp.h>
 
+#include <signal.h>
+#include <math.h>
+
 
 // #include "parse_argumets.c"
 // #include "print_error.c"
@@ -42,6 +45,15 @@ typedef struct s_recv_info{
     int last_bytes;
 }t_recv_info;
 
+typedef struct s_stats{
+    double min_rtt;
+    double max_rtt;
+    double total_rtt;
+    double avg_rtt;
+    double rtts[1024];
+    int rtt_count;
+}t_stats;
+
 typedef struct s_ping{
     t_flags flags;
     int sockfd;
@@ -54,7 +66,9 @@ typedef struct s_ping{
     char buffer[1024];
     size_t buffer_len;
     t_recv_info t_recv_info;
+    t_stats stats;
 }t_ping;
+
 
 void parse_args(int , char **, t_ping *);
 char *ft_strip(char *);
@@ -74,9 +88,16 @@ uint16_t checksum(void *, uint16_t);
 void print_first_msg(t_ping *);
 void print_flags(t_ping *);
 void print_output_loop(t_ping* , double);
+void print_statistics(t_ping *, struct timeval *);
 
 
 //debug
 void print_send(t_ping *);
+
+
+//rrt-stats
+void store_rrt(t_ping *, double);
+double calculate_mdev(t_ping *);
+
 
 #endif

@@ -34,6 +34,11 @@ void init_t_ping(t_ping *p)
     p->seq = 0;
 
     p->flags.last_argument= '\0';
+
+    p->stats.max_rtt = 0.0;
+    p->stats.min_rtt = 1e9;
+    p->stats.total_rtt = 0.0;
+    p->stats.avg_rtt = 0.0;
 }
 
 int handle_last_flag(char *c, t_ping *pingo)

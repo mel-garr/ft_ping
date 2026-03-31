@@ -106,3 +106,5 @@ void is_all_num(char *c, t_ping *pingo){
     if (c[i])
         print_error(3, pingo, "invalid argument: \'", c, "\'");
 }
+
+
